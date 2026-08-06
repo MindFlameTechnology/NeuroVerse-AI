@@ -29,3 +29,20 @@ class ModuleRegistry:
     def names(self) -> list[str]:
         """Return registered module names."""
         return sorted(self._modules)
+
+    def get(self, name: str) -> CoreModule:
+        """Return a registered module by name."""
+        try:
+            return self._modules[name]
+        except KeyError as error:
+            raise KeyError(f"No module registered with name '{name}'.") from error
+
+    def start_all(self) -> None:
+        """Start all registered modules in name order."""
+        for name in self.names():
+            self._modules[name].start()
+
+    def stop_all(self) -> None:
+        """Stop all registered modules in reverse name order."""
+        for name in reversed(self.names()):
+            self._modules[name].stop()
