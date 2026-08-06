@@ -1,44 +1,50 @@
-# [Project name]
+# NeuroVerse AI Core
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+NeuroVerse AI Core is a modular Python terminal application for memories,
+reasoning, planning, learning, and decision support.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Click the Replit **Run** button — it starts the `NeuroVerse AI Core` workflow.
+- Manual start: `python main.py`
+- Run all tests: `python -m unittest discover -s tests -v`
+- Syntax check: `python -m py_compile main.py core/*.py tests/*.py`
+- No external Python packages are required.
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Python 3.13
+- Standard library only
+- Terminal interface with JSON-backed memory and knowledge stores
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `main.py` — application entry point and terminal loop
+- `core/` — modular engines and shared services
+- `memory/memories.json` — raw memories
+- `knowledge/learned_knowledge.json` — derived knowledge
+- `tests/` — standard-library unit tests
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The application starts from `main.py` and uses only Python's standard library.
+- Persistent raw memories and derived knowledge are stored separately.
+- Engines are registered through the shared module registry.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+The terminal app supports memory capture and retrieval, model prompts, request
+classification, goal planning, learning summaries, and priority-based decisions.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+Keep the core modular, dependency-free, and easy to test.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- The Run workflow is a console workflow because this is an interactive terminal
+  application, not a web server.
+- Type `exit` to end an interactive session.
 
 ## Pointers
 

@@ -14,10 +14,22 @@ No external Python packages are required.
 
 ## Run the application
 
+### From the Replit Run button
+
+Click **Run** at the top of the workspace. The Run button starts the
+`NeuroVerse AI Core` workflow, which launches `python main.py` in the console.
+The application is interactive, so enter commands at the `>` prompt.
+
 From the project directory, run:
 
 ```bash
 python main.py
+```
+
+To stop the terminal application, enter:
+
+```text
+exit
 ```
 
 The application starts with the original V1 status message, followed by the
@@ -197,4 +209,14 @@ Run the standard-library unit test suite with:
 
 ```bash
 python -m unittest discover -s tests -v
+```
+
+The test command should finish with an `OK` result. It does not modify the
+project's saved memory or knowledge files because the tests use temporary
+storage where persistence is needed.
+
+For a quick syntax check, run:
+
+```bash
+python -m py_compile main.py core/*.py tests/*.py
 ```
