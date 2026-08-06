@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Entry point for the NeuroVerse AI Core Version 0.5 terminal application."""
 
 from core.ai_engine import AIEngine, create_ai_engine
