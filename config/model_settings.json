@@ -1,0 +1,7 @@
+{
+  "provider": "local",
+  "model": "neuroverse-local-v1",
+  "endpoint": "",
+  "timeout_seconds": 30,
+  "temperature": 0.2
+}
