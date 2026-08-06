@@ -1,7 +1,8 @@
 """Interfaces reserved for future NeuroVerse engines.
 
-These protocols define boundaries only. No Learning, Decision, Personality, or
-Safety engine implementation is included in Version 0.3.
+The Learning Engine implementation lives in ``core/learning_engine.py`` and
+follows the ``LearningEngine`` boundary below. Decision, Personality, and
+Safety remain interfaces only in Version 0.4.
 """
 
 from typing import Protocol

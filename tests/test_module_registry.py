@@ -3,8 +3,11 @@
 import unittest
 
 from core.module_registry import ModuleRegistry
+from core.learning_engine import JsonKnowledgeStore, LearningEngine
 from core.planning_engine import PlanningEngine
 from core.reasoning_engine import ReasoningEngine
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 class ModuleRegistryTests(unittest.TestCase):
@@ -22,6 +25,16 @@ class ModuleRegistryTests(unittest.TestCase):
     def test_missing_module_has_clear_error(self) -> None:
         with self.assertRaisesRegex(KeyError, "missing"):
             ModuleRegistry().get("missing")
+
+    def test_learning_engine_can_be_registered(self) -> None:
+        with TemporaryDirectory() as directory:
+            registry = ModuleRegistry()
+            learning = LearningEngine(
+                JsonKnowledgeStore(Path(directory) / "knowledge.json")
+            )
+            registry.register(learning)
+            self.assertEqual(registry.names(), ["learning"])
+            self.assertIs(registry.get("learning"), learning)
 
 
 if __name__ == "__main__":
