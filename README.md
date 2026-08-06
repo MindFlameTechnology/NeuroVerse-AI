@@ -1,10 +1,10 @@
-# NeuroVerse AI Core Version 0.4
+# NeuroVerse AI Core Version 0.5
 
-NeuroVerse AI Core Version 0.4 is a small, modular terminal foundation for a
+NeuroVerse AI Core Version 0.5 is a small, modular terminal foundation for a
 future AI operating system. It stores memories locally, provides a configurable
 language model interface, classifies requests, creates prioritized plans,
-learns durable knowledge, and keeps optional future capabilities isolated from
-the core.
+learns durable knowledge, selects the next planned action, and keeps optional
+future capabilities isolated from the core.
 
 ## Requirements
 
@@ -21,13 +21,14 @@ python main.py
 ```
 
 The application starts with the original V1 status message, followed by the
-Version 0.2, Version 0.3, and Version 0.4 status messages:
+Version 0.2, Version 0.3, Version 0.4, and Version 0.5 status messages:
 
 ```text
 NeuroVerse AI Core V1 is online.
 NeuroVerse AI Core Version 0.2 enhancements active.
 NeuroVerse AI Core Version 0.3 reasoning and planning active.
 NeuroVerse AI Core Version 0.4 learning active.
+NeuroVerse AI Core Version 0.5 decision engine active.
 ```
 
 ## Commands
@@ -94,6 +95,17 @@ Refresh learned knowledge from the raw memory store:
 learn
 ```
 
+Choose the highest-priority pending task from the active plan:
+
+```text
+decide
+```
+
+The Decision Engine ignores completed tasks, selects the highest-priority
+pending task, uses task order to break priority ties, and returns the chosen
+action, explanation, and confidence score. If no task is pending, it returns a
+safe no-action result.
+
 Show available commands:
 
 ```text
@@ -142,6 +154,7 @@ providers can be added without changing the terminal loop.
 ├── core/
 │   ├── ai_engine.py        # Language model interface and providers
 │   ├── config.py           # Configuration loading and validation
+│   ├── decision_engine.py  # Priority-based action selection
 │   ├── future_engines.py   # Interfaces for future engine families
 │   ├── learning_engine.py  # Knowledge learning and project progress
 │   ├── logging_config.py   # File logging setup
@@ -162,9 +175,10 @@ providers can be added without changing the terminal loop.
 ## Engine architecture
 
 The existing model-backed `AIEngine` remains the language-model provider
-layer. The `ReasoningEngine`, `PlanningEngine`, and `LearningEngine` are
-independent core modules registered through `ModuleRegistry`; the terminal app
-interacts with their public interfaces rather than their internal rules.
+layer. The `ReasoningEngine`, `PlanningEngine`, `LearningEngine`, and
+`DecisionEngine` are independent core modules registered through
+`ModuleRegistry`; the terminal app interacts with their public interfaces
+rather than their internal rules.
 
 The Learning Engine reads raw strings from `memory/memories.json` but writes
 only derived data to `knowledge/learned_knowledge.json`. It classifies entries
@@ -173,8 +187,9 @@ interests, tracks plan progress, and derives recommendations from active and
 completed work.
 
 `core/future_engines.py` defines the Learning boundary plus protocol interfaces
-for future Decision, Personality, and Safety engines. Those remaining engines
-are intentionally not implemented in Version 0.4.
+for future Decision, Personality, and Safety engines. The concrete Decision
+Engine is implemented in `core/decision_engine.py`; Personality and Safety
+remain intentionally unimplemented in Version 0.5.
 
 ## Tests
 

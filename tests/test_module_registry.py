@@ -3,6 +3,7 @@
 import unittest
 
 from core.module_registry import ModuleRegistry
+from core.decision_engine import DecisionEngine
 from core.learning_engine import JsonKnowledgeStore, LearningEngine
 from core.planning_engine import PlanningEngine
 from core.reasoning_engine import ReasoningEngine
@@ -35,6 +36,13 @@ class ModuleRegistryTests(unittest.TestCase):
             registry.register(learning)
             self.assertEqual(registry.names(), ["learning"])
             self.assertIs(registry.get("learning"), learning)
+
+    def test_decision_engine_can_be_registered(self) -> None:
+        registry = ModuleRegistry()
+        decision = DecisionEngine()
+        registry.register(decision)
+        self.assertEqual(registry.names(), ["decision"])
+        self.assertIs(registry.get("decision"), decision)
 
 
 if __name__ == "__main__":

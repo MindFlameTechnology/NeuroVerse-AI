@@ -1,7 +1,8 @@
-"""Entry point for the NeuroVerse AI Core Version 0.4 terminal application."""
+"""Entry point for the NeuroVerse AI Core Version 0.5 terminal application."""
 
 from core.ai_engine import AIEngine, create_ai_engine
 from core.config import ModelSettings
+from core.decision_engine import Decision, DecisionEngine
 from core.logging_config import configure_logging
 from core.memory_manager import MemoryManager
 from core.module_registry import ModuleRegistry
@@ -23,9 +24,11 @@ class NeuroVerseApp:
         self.reasoning_engine = ReasoningEngine()
         self.planning_engine = PlanningEngine()
         self.learning_engine = LearningEngine()
+        self.decision_engine = DecisionEngine()
         self.module_registry.register(self.reasoning_engine)
         self.module_registry.register(self.planning_engine)
         self.module_registry.register(self.learning_engine)
+        self.module_registry.register(self.decision_engine)
         self.module_registry.start_all()
         self.learning_engine.learn_from_memories(self.memory_manager.get_memories())
         self.active_plan: Plan | None = None
@@ -50,10 +53,11 @@ class NeuroVerseApp:
         self.ui.status("NeuroVerse AI Core Version 0.2 enhancements active.", Color.GREEN)
         self.ui.status("NeuroVerse AI Core Version 0.3 reasoning and planning active.", Color.GREEN)
         self.ui.status("NeuroVerse AI Core Version 0.4 learning active.", Color.GREEN)
+        self.ui.status("NeuroVerse AI Core Version 0.5 decision engine active.", Color.GREEN)
         self.ui.status(
             "Commands: remember <text>, what do you remember?, "
             "ask <question>, reason <request>, plan <goal>, complete <number>, "
-            "knowledge, progress, recommend, learn, help, exit",
+            "decide, knowledge, progress, recommend, learn, help, exit",
             Color.DIM,
         )
         self.logger.info("Application started.")
@@ -146,6 +150,10 @@ class NeuroVerseApp:
                 self.memory_manager.get_memories()
             )
             self.ui.status("Knowledge updated from stored memories.", Color.GREEN)
+            return False
+
+        if command == "decide":
+            self._show_decision()
             return False
 
         if command in {"help", "?"}:
@@ -273,6 +281,24 @@ class NeuroVerseApp:
         for recommendation in recommendations:
             print(f"  - {recommendation}")
 
+    def _show_decision(self) -> None:
+        """Display the next action selected from the active plan."""
+        if self.active_plan is None:
+            self.ui.status("Create a plan first with 'plan <goal>'.", Color.YELLOW)
+            return
+
+        decision: Decision = self.decision_engine.decide(self.active_plan)
+        if decision.action is None:
+            self.ui.status(decision.reason, Color.YELLOW)
+            return
+
+        self.ui.status(
+            f"Chosen action: {decision.action} "
+            f"(confidence {decision.confidence_score:.2f})",
+            Color.CYAN,
+        )
+        print(f"  Reason: {decision.reason}")
+
     def _show_help(self) -> None:
         """Display available commands."""
         self.ui.status("Available commands:", Color.CYAN)
@@ -286,6 +312,7 @@ class NeuroVerseApp:
         print("  progress              Show tracked project progress")
         print("  recommend             Recommend next actions from previous work")
         print("  learn                 Relearn from stored memories")
+        print("  decide                Choose the highest-priority pending task")
         print("  help                  Show this help message")
         print("  exit                  Close NeuroVerse AI Core")
 

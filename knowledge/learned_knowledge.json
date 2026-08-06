@@ -2,8 +2,45 @@
   "temporary_memories": [],
   "long_term_knowledge": [],
   "interest_summaries": [],
-  "projects": [],
+  "projects": [
+    {
+      "goal": "build a dashboard",
+      "tasks": [
+        {
+          "order": 1,
+          "title": "Clarify the desired result and acceptance criteria.",
+          "priority": "high",
+          "status": "complete"
+        },
+        {
+          "order": 2,
+          "title": "Choose an approach and break the work into milestones.",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "order": 3,
+          "title": "Complete the implementation in small, testable steps.",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "order": 4,
+          "title": "Review the result and identify follow-up improvements.",
+          "priority": "low",
+          "status": "pending"
+        }
+      ],
+      "total_tasks": 4,
+      "completed_tasks": 1,
+      "status": "in_progress",
+      "next_action": "Choose an approach and break the work into milestones.",
+      "updated_at": "2026-08-06T13:02:14+00:00"
+    }
+  ],
   "completed_goals": [],
-  "recommendations": [],
-  "last_updated": ""
+  "recommendations": [
+    "Continue 'build a dashboard': Choose an approach and break the work into milestones."
+  ],
+  "last_updated": "2026-08-06T13:02:14+00:00"
 }
