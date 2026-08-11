@@ -1,10 +1,12 @@
-# NeuroVerse AI Core Version 0.5
+# NeuroVerse AI Core Version 0.5.1
 
-NeuroVerse AI Core Version 0.5 is a small, modular terminal foundation for a
+NeuroVerse AI Core Version 0.5.1 is a small, modular terminal foundation for a
 future AI operating system. It stores memories locally, provides a configurable
 language model interface, classifies requests, creates prioritized plans,
 learns durable knowledge, selects the next planned action, and keeps optional
-future capabilities isolated from the core.
+future capabilities isolated from the core. Version 0.5.1 focuses on
+stabilization, explainable classification, defensive error handling, and a
+central request Orchestrator. It does not add new terminal commands.
 
 ## Requirements
 
@@ -33,7 +35,8 @@ exit
 ```
 
 The application starts with the original V1 status message, followed by the
-Version 0.2, Version 0.3, Version 0.4, and Version 0.5 status messages:
+Version 0.2, Version 0.3, Version 0.4, Version 0.5, and Version 0.5.1 status
+messages:
 
 ```text
 NeuroVerse AI Core V1 is online.
@@ -41,6 +44,7 @@ NeuroVerse AI Core Version 0.2 enhancements active.
 NeuroVerse AI Core Version 0.3 reasoning and planning active.
 NeuroVerse AI Core Version 0.4 learning active.
 NeuroVerse AI Core Version 0.5 decision engine active.
+NeuroVerse AI Core Version 0.5.1 orchestration active.
 ```
 
 ## Commands
@@ -69,8 +73,11 @@ Classify a request with the Reasoning Engine:
 reason Can you help me understand this?
 ```
 
-The engine returns a category (`question`, `command`, `memory`, `planning`, or
-`unknown`), intent, confidence, and ordered reasoning steps.
+The engine returns a category (`question`, `command`, `memory`, `planning`,
+`engineering_goal`, `project_request`, or `unknown`), intent, confidence, and
+ordered reasoning steps. Engineering goals and project requests use explicit
+technical and project signals, so their confidence remains explainable without
+requiring a language-model call.
 
 Create a plan from a goal:
 
@@ -159,7 +166,7 @@ providers can be added without changing the terminal loop.
 
 ```text
 .
-├── main.py                 # Terminal loop and command handling
+├── main.py                 # Terminal loop and result rendering
 ├── requirements.txt        # Dependency notes
 ├── config/
 │   └── model_settings.json # Configurable model provider settings
@@ -172,6 +179,7 @@ providers can be added without changing the terminal loop.
 │   ├── logging_config.py   # File logging setup
 │   ├── memory_manager.py   # JSON memory storage class
 │   ├── module_registry.py  # Engine/module registration and lifecycle
+│   ├── orchestrator.py     # Central request coordination and result envelope
 │   ├── planning_engine.py  # Goal decomposition and task lists
 │   ├── reasoning_engine.py # Request classification and reasoning results
 │   └── terminal_ui.py      # Colors, timestamps, and terminal output
@@ -189,8 +197,15 @@ providers can be added without changing the terminal loop.
 The existing model-backed `AIEngine` remains the language-model provider
 layer. The `ReasoningEngine`, `PlanningEngine`, `LearningEngine`, and
 `DecisionEngine` are independent core modules registered through
-`ModuleRegistry`; the terminal app interacts with their public interfaces
-rather than their internal rules.
+`ModuleRegistry`. Version 0.5.1 adds an `Orchestrator` as the single request
+entry point: it coordinates reasoning, planning, decisions, memory access,
+knowledge updates, recommendations, and AI prompts while leaving each
+engine's individual responsibility unchanged.
+
+`OrchestrationResult` provides a stable, presentation-independent response with
+the original request, action, reasoning metadata, value, error, and exit state.
+The terminal UI renders this result, preserving all existing commands and
+backward-compatible output.
 
 The Learning Engine reads raw strings from `memory/memories.json` but writes
 only derived data to `knowledge/learned_knowledge.json`. It classifies entries
@@ -201,7 +216,7 @@ completed work.
 `core/future_engines.py` defines the Learning boundary plus protocol interfaces
 for future Decision, Personality, and Safety engines. The concrete Decision
 Engine is implemented in `core/decision_engine.py`; Personality and Safety
-remain intentionally unimplemented in Version 0.5.
+remain intentionally unimplemented in Version 0.5.1.
 
 ## Tests
 
@@ -214,6 +229,11 @@ python -m unittest discover -s tests -v
 The test command should finish with an `OK` result. It does not modify the
 project's saved memory or knowledge files because the tests use temporary
 storage where persistence is needed.
+
+The suite includes classification regression tests for questions, commands,
+memory operations, planning, engineering goals, and project requests, plus
+Orchestrator tests covering memory/learning coordination, plan/decision flow,
+safe invalid requests, and exit handling.
 
 For a quick syntax check, run:
 

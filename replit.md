@@ -1,7 +1,7 @@
 # NeuroVerse AI Core
 
-NeuroVerse AI Core is a modular Python terminal application for memories,
-reasoning, planning, learning, and decision support.
+NeuroVerse AI Core 0.5.1 is a modular Python terminal application for
+memories, reasoning, planning, learning, and decision support.
 
 ## Run & Operate
 
@@ -19,8 +19,9 @@ reasoning, planning, learning, and decision support.
 
 ## Where things live
 
-- `main.py` — application entry point and terminal loop
+- `main.py` — application entry point and terminal result rendering
 - `core/` — modular engines and shared services
+- `core/orchestrator.py` — single request entry point coordinating the engines
 - `memory/memories.json` — raw memories
 - `knowledge/learned_knowledge.json` — derived knowledge
 - `tests/` — standard-library unit tests
@@ -30,11 +31,16 @@ reasoning, planning, learning, and decision support.
 - The application starts from `main.py` and uses only Python's standard library.
 - Persistent raw memories and derived knowledge are stored separately.
 - Engines are registered through the shared module registry.
+- The Orchestrator coordinates existing engines without changing their
+  individual responsibilities or adding terminal commands.
 
 ## Product
 
 The terminal app supports memory capture and retrieval, model prompts, request
 classification, goal planning, learning summaries, and priority-based decisions.
+The Reasoning Engine distinguishes questions, commands, memory operations,
+planning requests, engineering goals, and broader project requests using
+explainable confidence rules.
 
 ## User preferences
 

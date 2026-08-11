@@ -34,6 +34,28 @@ class ReasoningEngineTests(unittest.TestCase):
             RequestType.PLANNING,
         )
 
+    def test_classifies_engineering_goals_with_high_confidence(self) -> None:
+        result = self.engine.analyze("Improve the Python API and add tests")
+
+        self.assertEqual(result.category, RequestType.ENGINEERING_GOAL)
+        self.assertGreaterEqual(result.confidence, 0.9)
+
+    def test_classifies_project_requests(self) -> None:
+        result = self.engine.analyze("Create a portfolio website for my work")
+
+        self.assertEqual(result.category, RequestType.PROJECT_REQUEST)
+        self.assertGreaterEqual(result.confidence, 0.8)
+
+    def test_command_precedence_wins_over_project_words(self) -> None:
+        self.assertEqual(
+            self.engine.classify("open the dashboard"),
+            RequestType.COMMAND,
+        )
+
+    def test_rejects_empty_analysis(self) -> None:
+        with self.assertRaises(ValueError):
+            self.engine.analyze("   ")
+
     def test_returns_structured_result(self) -> None:
         result = self.engine.analyze("Why is this important?")
         self.assertEqual(result.category, RequestType.QUESTION)
